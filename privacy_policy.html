@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karman — Gizlilik Politikası</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0e0e14;
+    --surface: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7c6ff7;
+    --accent-soft: rgba(124,111,247,0.12);
+    --text: #e8e6f0;
+    --muted: #8884a0;
+    --cat: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* Arka plan dokusu */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(124,111,247,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(124,111,247,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(124,111,247,0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cat);
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--cat);
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .date-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 16px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(124,111,247,0.2);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--cat);
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  /* Divider */
+  .divider {
+    width: 48px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+    margin: 0 auto 72px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 56px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon {
+    width: 32px; height: 32px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  p { color: var(--muted); margin-bottom: 16px; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--text); font-weight: 500; }
+
+  ul, ol {
+    margin: 0 0 16px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  li {
+    color: var(--muted);
+    font-weight: 300;
+    padding: 8px 0 8px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  li:last-child { border-bottom: none; }
+  li::before {
+    content: '·';
+    position: absolute;
+    left: 6px;
+    color: var(--accent);
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  li strong { color: var(--text); font-weight: 500; }
+
+  /* Info box */
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .info-box p { margin: 0; font-size: 14px; }
+
+  /* Contact */
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 72px;
+  }
+  .contact h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .contact p { font-size: 14px; margin-bottom: 20px; }
+  .contact a {
+    display: inline-block;
+    padding: 10px 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .contact a:hover { opacity: 0.85; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  footer strong { color: var(--cat); font-style: italic; font-family: 'DM Serif Display', serif; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🐱</div>
+      <span class="logo-text">Karman</span>
+    </div>
+    <h1>Gizlilik <em>Politikası</em></h1>
+    <p class="subtitle">Kelime Dedektifi — Android Uygulaması</p>
+    <div class="date-badge">Son güncelleme: Haziran 2026</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2><span class="icon">📋</span> Genel Bakış</h2>
+    <p>Bu Gizlilik Politikası, <strong>Karman</strong> mobil uygulamasının ("Uygulama") kişisel verilerinizi nasıl topladığını, kullandığını ve koruduğunu açıklar. Uygulamayı kullanarak bu politikayı kabul etmiş sayılırsınız.</p>
+    <p>Geliştirici olarak gizliliğinize saygı duyuyor ve verilerinizi yalnızca uygulamanın işlevselliği için gerekli olan minimum düzeyde topluyoruz.</p>
+  </section>
+
+  <section>
+    <h2><span class="icon">🗂️</span> Topladığımız Veriler</h2>
+    <p>Uygulama aşağıdaki verileri toplayabilir:</p>
+    <ul>
+      <li><strong>Hesap Bilgileri:</strong> Google veya Apple ile giriş yaparsanız e-posta adresiniz ve görünen adınız Firebase Authentication üzerinden güvenli şekilde saklanır.</li>
+      <li><strong>Oyun İlerlemesi:</strong> Tamamlanan bölümler, kazanılan yıldızlar, altın bakiyesi ve satın alma geçmişi Firebase Firestore'da saklanır.</li>
+      <li><strong>Cihaz Bilgileri:</strong> Uygulama performansı ve hata takibi amacıyla genel cihaz bilgileri (işletim sistemi sürümü, uygulama versiyonu) toplanabilir.</li>
+      <li><strong>Reklam Verileri:</strong> Google AdMob reklam gösterimi için reklam kimliği (Advertising ID) kullanılabilir. Bu Google'ın veri işleme politikasına tabidir.</li>
+      <li><strong>Misafir Kullanıcılar:</strong> Giriş yapmadan oynayan kullanıcıların verileri yalnızca cihazda yerel olarak saklanır; buluta yüklenmez.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="icon">🎯</span> Verileri Nasıl Kullanıyoruz</h2>
+    <ul>
+      <li>Oyun ilerlemesini cihazlar arasında senkronize etmek</li>
+      <li>Satın alımlarınızı ve premium durumunuzu yönetmek</li>
+      <li>Uygulama hatalarını tespit etmek ve performansı iyileştirmek</li>
+      <li>Kişiselleştirilmiş veya kişiselleştirilmemiş reklamlar göstermek</li>
+      <li>Günlük hatırlatma bildirimleri göndermek (yalnızca izin verirseniz)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔗</span> Üçüncü Taraf Hizmetler</h2>
+    <p>Uygulama aşağıdaki üçüncü taraf hizmetleri kullanmaktadır. Bu hizmetlerin kendi gizlilik politikaları mevcuttur:</p>
+    <ul>
+      <li><strong>Google Firebase (Authentication, Firestore):</strong> Hesap yönetimi ve veri senkronizasyonu. <a href="https://firebase.google.com/support/privacy" style="color:var(--cat)">firebase.google.com/support/privacy</a></li>
+      <li><strong>Google AdMob:</strong> Reklam gösterimi. <a href="https://policies.google.com/privacy" style="color:var(--cat)">policies.google.com/privacy</a></li>
+      <li><strong>Google Sign-In:</strong> Hesap girişi. Google Hesabı gizlilik politikası geçerlidir.</li>
+      <li><strong>Sign in with Apple:</strong> iOS kullanıcıları için Apple kimlik doğrulama. Apple gizlilik politikası geçerlidir.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="icon">👶</span> Çocukların Gizliliği</h2>
+    <p>Uygulama genel kitleye yöneliktir ve <strong>13 yaşın altındaki çocuklardan</strong> bilerek kişisel veri toplamaz. Ebeveynler veya yasal vasilerin böyle bir durumun farkına varması halinde bizimle iletişime geçmelerini rica ederiz; söz konusu verileri derhal sileceğiz.</p>
+    <div class="info-box">
+      <p>Uygulama içi reklamlar çocuklara yönelik içerik barındırmaz ve kişiselleştirilmiş reklam hedeflemesi yalnızca yetişkin kullanıcılara uygulanır.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔒</span> Veri Güvenliği</h2>
+    <p>Verilerinizin güvenliği için sektör standardı önlemler alınmaktadır:</p>
+    <ul>
+      <li>Tüm veriler <strong>HTTPS/TLS şifrelemesi</strong> ile iletilir</li>
+      <li>Firebase güvenlik kuralları ile yetkisiz erişim engellenir</li>
+      <li>Şifreler hiçbir zaman düz metin olarak saklanmaz</li>
+      <li>Kullanıcı verileri yalnızca ilgili kullanıcı tarafından erişilebilir</li>
+    </ul>
+    <p>Ancak internet üzerinden hiçbir veri aktarım yöntemi veya elektronik depolama yöntemi %100 güvenli değildir. Makul ticari güvenlik önlemlerine rağmen mutlak güvenliği garanti edemeyiz.</p>
+  </section>
+
+  <section>
+    <h2><span class="icon">⚙️</span> Veri Saklama ve Silme</h2>
+    <p>Verileriniz hesabınız aktif olduğu sürece saklanır. Hesabınızı silmek için:</p>
+    <ul>
+      <li>Uygulama içi <strong>Ayarlar → Hesabı Sil</strong> seçeneğini kullanabilirsiniz</li>
+      <li>Hesap silindiğinde Firebase'deki tüm oyun verileriniz kalıcı olarak silinir</li>
+      <li>Reklam kimliği verilerinin silinmesi için cihaz ayarlarınızdan reklam kimliğini sıfırlayabilirsiniz</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="icon">📱</span> Bildirimler</h2>
+    <p>Uygulama, günlük hatırlatma bildirimleri gönderebilir. Bildirim izinleri tamamen isteğe bağlıdır ve her zaman:</p>
+    <ul>
+      <li>Uygulama içinden <strong>Ayarlar → Bildirimler</strong> bölümünden kapatılabilir</li>
+      <li>Cihazınızın sistem ayarlarından devre dışı bırakılabilir</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="icon">🔄</span> Politika Değişiklikleri</h2>
+    <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Önemli değişiklikler uygulama içi bildirim veya bu sayfanın güncellenmesiyle duyurulur. Değişiklikler yayımlandıktan sonra uygulamayı kullanmaya devam etmeniz yeni politikayı kabul ettiğiniz anlamına gelir.</p>
+  </section>
+
+  <div class="contact">
+    <h3>Sorularınız mı var?</h3>
+    <p>Gizlilik ile ilgili her türlü soru, talep ve şikayetleriniz için bizimle iletişime geçin.</p>
+    <a href="mailto:funfact3434@gmail.com">funfact3434@gmail.com</a>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Karman</strong> · Tüm hakları saklıdır.</p>
+    <p style="margin-top:8px">Bu politika Türkçe olarak hazırlanmıştır ve Türk hukuku kapsamında yorumlanır.</p>
+  </footer>
+
+</div>
+</body>
+</html>
